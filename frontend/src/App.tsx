@@ -1,21 +1,32 @@
 import { Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/layout/AppLayout'
+import { ApplicationsPage } from './pages/ApplicationsPage'
+import { HomePage } from './pages/HomePage'
+import { LoginPage } from './pages/LoginPage'
+import { MatchDetailPage } from './pages/MatchDetailPage'
+import { MatchesPage } from './pages/MatchesPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { RegisterPage } from './pages/RegisterPage'
+import { TeamDetailPage } from './pages/TeamDetailPage'
+import { TeamsPage } from './pages/TeamsPage'
+import { TournamentDetailPage } from './pages/TournamentDetailPage'
+import { TournamentsPage } from './pages/TournamentsPage'
 
 function App() {
   return (
     <Routes>
       <Route element={<AppLayout />}>
-        <Route
-          index
-          element={
-            <div>
-              <h1 className="text-2xl font-bold text-slate-900">Football Matches</h1>
-              <p className="mt-2 text-slate-600">
-                Базовий каркас застосунку готовий. Сторінки додаються наступним кроком.
-              </p>
-            </div>
-          }
-        />
+        <Route index element={<HomePage />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="register" element={<RegisterPage />} />
+        <Route path="tournaments" element={<TournamentsPage />} />
+        <Route path="tournaments/:id" element={<TournamentDetailPage />} />
+        <Route path="teams" element={<TeamsPage />} />
+        <Route path="teams/:id" element={<TeamDetailPage />} />
+        <Route path="applications" element={<ApplicationsPage />} />
+        <Route path="matches" element={<MatchesPage />} />
+        <Route path="matches/:id" element={<MatchDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   )
