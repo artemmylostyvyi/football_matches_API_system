@@ -1,0 +1,41 @@
+name: CI — Build, Typecheck & Test
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies (shared, api, web)
+        run: npm run install:all
+
+      - name: Build & typecheck shared package
+        run: npm --prefix packages/shared run typecheck && npm run build:shared
+
+      - name: Typecheck, test (unit + E2E), and build NestJS API
+        env:
+          DATA_MODE: memory
+        run: |
+          npm --prefix apps/api run typecheck
+          npm --prefix apps/api test
+          npm --prefix apps/api run test:e2e
+          npm --prefix apps/api run build
+
+      - name: Typecheck, test (Vitest + RTL), and build Next.js Web
+        run: |
+          npm --prefix apps/web run typecheck
+          npm --prefix apps/web test
+          npm --prefix apps/web run build
