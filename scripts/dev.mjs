@@ -23,7 +23,7 @@ function prefixStream(stream, label, color, target) {
 }
 
 for (const svc of services) {
-  const child = spawn('npm', svc.args, {
+  const child = spawn(`npm ${svc.args.join(' ')}`, {
     shell: true,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
