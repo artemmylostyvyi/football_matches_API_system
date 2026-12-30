@@ -1,5 +1,12 @@
 node_modules
-.env
 dist
-frontend/.env.local
-frontend/.env.*.local
+.next
+out
+coverage
+.env
+.env.local
+.env.*.local
+!*.env.example
+*.log
+.DS_Store
+next-env.d.ts

@@ -1,0 +1,15 @@
+{
+  "name": "@football/shared",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"console.log('Shared types package OK')\""
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

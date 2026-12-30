@@ -1,0 +1,23 @@
+{
+  "name": "pitchpulse-football-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Fullstack Football Tournament Management Platform (NestJS + Next.js + Redux Toolkit + PostgreSQL)",
+  "scripts": {
+    "install:all": "npm --prefix packages/shared install && npm --prefix apps/api install && npm --prefix apps/web install",
+    "build:shared": "npm --prefix packages/shared run build",
+    "build:api": "npm --prefix apps/api run build",
+    "build:web": "npm --prefix apps/web run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "typecheck": "npm --prefix packages/shared run typecheck && npm --prefix apps/api run typecheck && npm --prefix apps/web run typecheck",
+    "test:shared": "npm --prefix packages/shared test",
+    "test:api": "npm --prefix apps/api test",
+    "test:api:e2e": "npm --prefix apps/api run test:e2e",
+    "test:web": "npm --prefix apps/web test",
+    "test": "npm run test:api && npm run test:api:e2e && npm run test:web",
+    "db:migrate": "npm --prefix apps/api run migrate",
+    "db:seed": "npm --prefix apps/api run seed"
+  }
+}
